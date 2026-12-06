@@ -1,10 +1,16 @@
 """
-Generative AI Acknowledgement:
-ChatGPT (OpenAI) was used to support the planning and development of this
-project through brainstorming, explaining programming concepts, clarifying
-technical questions, and providing guidance on Git setup and version control.
-All application code was independently written, implemented, and tested by
-the student.
+GenAI Acknowledgment (Assessment 1 - Assisted Reviewer):
+In compliance with Keele University academic integrity policies,
+I took help from ChatGPT to understand how json.dump() and
+json.load() work so that I could save item details and contact
+requests and access them again after closing the application.
+I also took help to understand how FileNotFoundError and
+JSONDecodeError can be handled so that the application does not
+crash when the JSON file is missing or contains invalid data.
+After learning these concepts, I worked on writing the storage
+functions myself with help from AI explanations and suggestions.
+I also used ChatGPT to review my code, find spelling mistakes
+and correct errors during development.
 
 Student Name: Sadia Afroze Zafrin
 Student ID: 26032504

@@ -1,13 +1,18 @@
 """
 GenAI Acknowledgment (Assessment 1 - Assisted Reviewer):
-In compliance with Keele University academic integrity policies, I used 
-generative AI (Chatgpt) strictly as an assisted code reviewer and debugger. 
-I consulted the tool to help diagnose runtime exceptions (such as Tkinter TclError 
-and NameError), identify subtle typographical errors that were difficult to spot 
-manually, and check function execution flow. I take help to understanding git and how to commit 
-push and pull. As well as, i consulted with chatgpt during project architecture work and brainstorming.
-All core logic, functional decisions, and final code implementations were independently written, tested, 
-and verified by me.
+In compliance with Keele University academic integrity policies, 
+I took help from ChatGPT to understand how to connect the functions
+from different core files with the command line interface. I also
+discussed how to use while loops and conditional statements to move
+between the main menu and the contact request menu.Another thing
+I took help with was passing optional search fields as None
+when the user leaves them empty, so that users do not have
+to fill in every field to search for an item.During development,
+I used AI to review my written code, findspelling mistakes,
+identify incorrect function arguments and understand errors
+in the execution flow. After learning the concepts,
+I worked on writing and implementing the code myself
+with help from AI explanations and suggestions.
 
 Student Name: Sadia Afroze Zafrin
 Student ID: 26032504

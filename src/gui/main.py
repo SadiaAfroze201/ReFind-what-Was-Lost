@@ -1,15 +1,22 @@
 """
 GenAI Acknowledgment (Assessment 1 - Assisted Reviewer):
-In compliance with Keele University academic integrity policies, I used 
-generative AI (Chatgpt) strictly as an assisted code reviewer and debugger. 
-I consulted the tool to help diagnose runtime exceptions (such as Tkinter TclError 
-and NameError), identify subtle typographical errors that were difficult to spot 
-manually (e.g.first name is found_page_label, but the second is found_pge_label. The letter a is missing from page), and check 
-function execution flow. I take help to understanding git and how to commit push and pull. 
-As well as, i consulted with chatgpt during project architecture work and brainstorming.
-All core logic, functional decisions, 
-and final code implementations were independently written, tested, and verified by me.
-
+In compliance with Keele University academic integrity policies, 
+I took help from ChatGPT to understand Tkinter and how different
+widgets, frames and layout methods such as pack(), grid() and
+place() work. I also discussed my ideas for the dashboard, sidebar
+navigation, item cards and registration form during the planning
+and development of the graphical interface.For example,
+when I faced difficulties displaying item photos,
+I took help to understand how ImageTk.PhotoImage() works and why
+keeping an image reference is necessary to prevent it from
+disappearing.I also used ChatGPT to review my code and identify errors such
+as TclError, NameError and spelling mistakes in variable names.
+One example was writing found_pge_label instead of
+found_page_label, which was difficult for me to notice manually.
+After learning and understanding the concepts, I worked on
+writing and implementing the GUI according to my own design
+and project requirements, with help from AI explanations,
+code examples and suggestions
 
 Student Name: Sadia Afroze Zafrin
 Student ID: 26032504
