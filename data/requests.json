@@ -4,8 +4,8 @@
         "item_ID": "L001",
         "requester_name": "Test User",
         "requester_contact": "test@example.com",
-        "message": "I think this is my wallet.",
-        "status": "Pending",
+        "message": "I think I found your wallet.",
+        "status": "Rejected",
         "response": ""
     },
     {
@@ -13,8 +13,35 @@
         "item_ID": "L001",
         "requester_name": "Another User",
         "requester_contact": "another@example.com",
-        "message": "I think this is my wallet.",
+        "message": "I found a similar wallet.",
         "status": "Pending",
         "response": ""
-    }
+    },
+    {
+        "req_id": "R003",
+        "item_ID": "F002",
+        "requester_name": "Alex",
+        "requester_contact": "alex@example.com",
+        "message": "I think this is my umbrella.",
+        "status": "Rejected",
+        "response": ""
+    },
+    {
+        "req_id": "R004",
+        "item_ID": "F002",
+        "requester_name": "Sam",
+        "requester_contact": "sam@example.com",
+        "message": "I lost my umbrella on the same day and the description is very similar.",
+        "status": "Accepted",
+        "response": "Please collect your umbrella from the University Library reception."
+    },
+   {
+    "req_id": "R005",
+    "item_ID": "L001",
+    "requester_name": "Demo User",
+    "requester_contact": "demo@example.com",
+    "message": "I believe I have found your wallet.",
+    "status": "Accepted",
+    "response": "Could you provide more details about the item?"
+}
 ]

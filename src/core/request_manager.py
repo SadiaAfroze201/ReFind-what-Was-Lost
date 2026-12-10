@@ -1,13 +1,18 @@
 """
-Generative AI Acknowledgement:
-ChatGPT (OpenAI) was used to support the planning and development of this
-project through brainstorming, explaining programming concepts, clarifying
-technical questions, and providing guidance on Git setup and version control.
-All application code was independently written, implemented, and tested by
-the student.
+GenAI Acknowledgment (Assessment 1 - Assisted Reviewer):
+In compliance with Keele University academic integrity policies, 
+I discussed my idea of adding a contact request feature with
+ChatGPT because I wanted users to communicate with each other
+after finding their lost items.I took help from AI to understand how a 
+contact request can belinked to an existing item using its item ID. 
+I also discussed how to manage request statuses such as Pending, Accepted and
+Rejected and save the changes in the JSON file.During development, 
+I used ChatGPT to review my code, identify spelling mistakes, understand 
+errors and improve the function logic. I implemented the
+request manager myself using what I learned and the suggestions
+I received from AI.
 
 Student Name: Sadia Afroze Zafrin
-Student ID: 26032504
 """
 
 
