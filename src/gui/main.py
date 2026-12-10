@@ -21,23 +21,21 @@ code examples and suggestions
 Student Name: Sadia Afroze Zafrin
 Student ID: 26032504
 """
-
 # importing libraries needed for GUi
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox, filedialog,simpledialog
 from PIL import Image, ImageTk
 from datetime import datetime
-from src.core.storage import loadItems, saveItems
+from src.core.storage import loadItems, saveItems,loadReq
 from src.core.item_manager import registerItem
 import os
 from src.core.item_search import searchItems
-
+from src.core.request_manager import createreq,viewReq,updateReqStatus,replyToReq
 
 # managing search bar placeholder text
 def setup_search_placeholder(entry):
 
     placeholder = "Search by item name, category or location..."
-
     # removing placeholder when user clicks the search bar
     def on_focus_in(event):
         if entry.get() == placeholder:
@@ -53,8 +51,6 @@ def setup_search_placeholder(entry):
     entry.bind("<FocusIn>", on_focus_in)
     entry.bind("<FocusOut>", on_focus_out)
 
-
-
 # crting the main aplictn window
 window = tk.Tk()
 window.title("ReFind || Lost & Found")
@@ -62,18 +58,15 @@ window.geometry("1100x700")
 window.minsize(900, 600)
 window.configure(bg="#F8F3F8")
 
-
 # crting sidebar left side of aplictn
 # it contain logo and navigatn buttons
 side_bar = tk.Frame(window, bg="#30213F", width=280)
 side_bar.pack(side="left", fill="y")
 side_bar.pack_propagate(False)
 
-
 # crting main area where different pages will appear
 main_area = tk.Frame(window, bg="#F8F3F8")
 main_area.pack(side="right", fill="both", expand=True)
-
 
 # setting up separate frames for dashboard and lost items pages
 # this makes it easier to switch between pages without opening new windows
@@ -82,6 +75,7 @@ dashboard_frame.pack(fill="both", expand=True)
 
 lost_items_frame = tk.Frame(main_area, bg="#F8F3F8")
 found_items_frame=tk.Frame(main_area, bg="#F8F3F8")
+contact_requests_frame =tk.Frame(main_area, bg="#F8F3F8")
 # --------------------------------------------------
 # LOST ITEMS PAGE
 # --------------------------------------------------
@@ -94,10 +88,8 @@ lost_banner_frame = tk.Frame(
 lost_banner_frame.pack(fill="x")
 lost_banner_frame.pack_propagate(False)
 
-
 # lding the banner img used on Dashboard
 lost_banner_img = Image.open("assets/dashboard_banner.jpg")
-
 
 # usng Canvas so heading and subtitle can be placed over img
 lost_banner_canvas = tk.Canvas(
@@ -107,8 +99,6 @@ lost_banner_canvas = tk.Canvas(
     bd=0
 )
 lost_banner_canvas.pack(fill="both", expand=True)
-
-
 # resizing banner img when window size chngs
 # this helps img fit available space
 def resize_lost_banner(event):
@@ -121,7 +111,6 @@ def resize_lost_banner(event):
         lost_banner_img_id,
         image=lost_banner_photo
     )
-
 
 # displaying the banner img
 lost_banner_photo = ImageTk.PhotoImage(
@@ -257,17 +246,14 @@ found_banner_canvas.create_text(
     fill="white",
     anchor="w"
 )
-
 # ------------------------------------------
 #           FOUND SEARCH BAR
 # ------------------------------------------
-
 # creating shadow behind found search bar
 found_srch_shadow = tk.Frame(
     found_banner_frame,
     bg="#D8C9DF"
 )
-
 # creating main search box
 found_srch_box = tk.Frame(
     found_banner_frame,
@@ -275,8 +261,6 @@ found_srch_box = tk.Frame(
     highlightbackground="#E8DDEA",
     highlightthickness=1
 )
-
-
 # adjusting search bar position when banner size changes
 def resize_found_srch_bar(event):
     srch_width = min(700, max(350, event.width - 70))
@@ -295,11 +279,7 @@ def resize_found_srch_bar(event):
         width=srch_width,
         height=55
     )
-
-
 found_banner_frame.bind("<Configure>", resize_found_srch_bar)
-
-
 # adding search icon
 tk.Label(
     found_srch_box,
@@ -308,8 +288,6 @@ tk.Label(
     bg="white",
     fg="#76558A"
 ).pack(side="left", padx=(16, 10))
-
-
 # creating input field
 found_srch_entry = tk.Entry(
     found_srch_box,
@@ -351,18 +329,14 @@ found_srch_button = tk.Button(
 )
 
 found_srch_button.pack(side="right", padx=6, pady=6)
-
-
 # allowing search by pressing Enter
 found_srch_entry.bind(
     "<Return>",
     lambda event: search_items(found_srch_entry, "found")
 )
-
 #------------------------------------------
 #            LOST SEARCH BAR
 #---------------------------------------------
-
 # crting srch bar on top of banner
 # shadow is added behind for little depth
 srch_shadow = tk.Frame(
@@ -377,8 +351,6 @@ srch_box = tk.Frame(
     highlightbackground="#E8DDEA",
     highlightthickness=1
 )
-
-
 # adjusting srch bar position when banner size chngs
 def resize_srch_bar(event):
     srch_width = min(700, max(350, event.width - 70))
@@ -399,10 +371,7 @@ def resize_srch_bar(event):
         height=55
     )
 
-
 lost_banner_frame.bind("<Configure>", resize_srch_bar)
-
-
 # adding a srch icon inside search box
 tk.Label(
     srch_box,
@@ -434,8 +403,6 @@ srch_entry.pack(
 # showing what users can search for
 srch_entry.insert(0, "Search by item name, category or location...")
 setup_search_placeholder(srch_entry)
-
-
 # cnncting the Srch button to srch fnction
 srch_button = tk.Button(
     srch_box,
@@ -453,8 +420,6 @@ srch_button = tk.Button(
 )
 
 srch_button.pack(side="right", padx=6, pady=6)
-
-
 # allowing users to search by pressing Enter
 srch_entry.bind(
     "<Return>",
@@ -850,7 +815,6 @@ def open_registration_form():
 
         # closing the registration window
         registration_window.destroy()
-
     # creating the register button
     tk.Button(
         form_frame,
@@ -865,16 +829,351 @@ def open_registration_form():
         command=submit_item
     ).pack(fill="x", pady=25, ipady=10)
 
+# --------------------------------------------------
+# CONTACT REQUEST PAGE
+# --------------------------------------------------
+
+contact_banner_frame = tk.Frame(
+    contact_requests_frame,
+    height=220,
+    bg="#F8F3F8"
+)
+contact_banner_frame.pack(fill="x")
+contact_banner_frame.pack_propagate(False)
+
+contact_banner_img = Image.open("assets/dashboard_banner.jpg")
+
+contact_banner_canvas = tk.Canvas(
+    contact_banner_frame,
+    height=220,
+    highlightthickness=0,
+    bd=0
+)
+contact_banner_canvas.pack(fill="both", expand=True)
+
+def resize_contact_banner(event):
+    global contact_banner_photo
+
+    resized_img = contact_banner_img.resize((event.width, 220))
+    contact_banner_photo = ImageTk.PhotoImage(resized_img)
+
+    contact_banner_canvas.itemconfig(
+        contact_banner_img_id,
+        image=contact_banner_photo
+    )
+
+contact_banner_photo = ImageTk.PhotoImage(
+    contact_banner_img.resize((820, 220))
+)
+
+contact_banner_img_id = contact_banner_canvas.create_image(
+    0, 0,
+    image=contact_banner_photo,
+    anchor="nw"
+)
+
+contact_banner_canvas.bind("<Configure>", resize_contact_banner)
+
+contact_banner_canvas.create_text(
+    37, 67,
+    text="Contact Requests",
+    font=("Goudy Old Style", 38, "bold"),
+    fill="#50334F",
+    anchor="w"
+)
+
+contact_banner_canvas.create_text(
+    35, 65,
+    text="Contact Requests",
+    font=("Goudy Old Style", 38, "bold"),
+    fill="white",
+    anchor="w"
+)
+
+contact_banner_canvas.create_text(
+    37, 105,
+    text="Connect with others to recover lost belongings.",
+    font=("Goudy Old Style", 18, "bold"),
+    fill="#50334F",
+    anchor="w"
+)
+
+contact_banner_canvas.create_text(
+    35, 103,
+    text="Connect with others to recover lost belongings.",
+    font=("Goudy Old Style", 18, "bold"),
+    fill="white",
+    anchor="w"
+)
+
+# contact requests table
+contact_table_frame = tk.Frame(
+    contact_requests_frame,
+    bg="white"
+)
+contact_table_frame.pack(
+    fill="both",
+    expand=True,
+    padx=25,
+    pady=15
+)
+
+contact_columns = (
+    "req_id",
+    "item_ID",
+    "requester_name",
+    "status"
+)
+
+contact_table = ttk.Treeview(
+    contact_table_frame,
+    columns=contact_columns,
+    show="headings"
+)
+
+contact_table.heading("req_id", text="Request ID")
+contact_table.heading("item_ID", text="Item ID")
+contact_table.heading("requester_name", text="Requester")
+contact_table.heading("status", text="Status")
+
+contact_table.column("req_id", width=100)
+contact_table.column("item_ID", width=100)
+contact_table.column("requester_name", width=180)
+contact_table.column("status", width=100)
+
+contact_table.pack(fill="both", expand=True)
+
+requests = loadReq()
+
+for request in requests:
+    contact_table.insert(
+        "",
+        "end",
+        values=(
+            request["req_id"],
+            request["item_ID"],
+            request["requester_name"],
+            request["status"]
+        )
+    )
+
+# refreshing contact requests table
+def refresh_contact_requests():
+    global requests
+
+    requests = loadReq()
+
+    for row in contact_table.get_children():
+        contact_table.delete(row)
+
+    for request in requests:
+        contact_table.insert(
+            "",
+            "end",
+            values=(
+                request["req_id"],
+                request["item_ID"],
+                request["requester_name"],
+                request["status"]
+            )
+        )
+
+# getting the selected contact request ID
+def get_selected_request():
+    selected = contact_table.selection()
+
+    if not selected:
+        messagebox.showwarning(
+            "No Selection",
+            "Please select a contact request first."
+        )
+        return None
+
+    return contact_table.item(selected[0], "values")[0]
+
+
+# updating contact request status
+def change_request_status(new_status):
+    req_id = get_selected_request()
+
+    if req_id is None:
+        return
+
+    updated = updateReqStatus(
+        loadReq(),
+        req_id,
+        new_status
+    )
+
+    if updated:
+        refresh_contact_requests()
+        messagebox.showinfo(
+            "Success",
+            f"Request {new_status.lower()} successfully."
+        )
+    else:
+        messagebox.showerror(
+            "Error",
+            "Could not update the request."
+        )
+
+# replying to a selected contact request
+def reply_to_contact_request():
+    req_id = get_selected_request()
+
+    if req_id is None:
+        return
+
+    response = simpledialog.askstring(
+        "Reply to Request",
+        "Enter your reply:",
+        parent=window
+    )
+
+    if response is None:
+        return
+
+    replied = replyToReq(
+        loadReq(),
+        req_id,
+        response.strip()
+    )
+
+    if replied:
+        refresh_contact_requests()
+        messagebox.showinfo(
+            "Success",
+            "Your reply has been saved successfully."
+        )
+    else:
+        messagebox.showerror(
+            "Error",
+            "Please enter a valid reply."
+        )
+# viewing selected contact request details
+def view_contact_request_details():
+    req_id = get_selected_request()
+
+    if req_id is None:
+        return
+
+    for request in loadReq():
+        if request["req_id"] == req_id:
+
+            details = (
+                f"Request ID: {request['req_id']}\n"
+                f"Item ID: {request['item_ID']}\n"
+                f"Requester: {request['requester_name']}\n"
+                f"Contact: {request['requester_contact']}\n"
+                f"Status: {request['status']}\n\n"
+                f"Message:\n{request['message']}\n\n"
+                f"Response:\n{request['response'] or 'No reply yet'}"
+            )
+
+            messagebox.showinfo(
+                "Contact Request Details",
+                details
+            )
+            return
+# creating a new contact request
+def create_contact_request():
+    item_id = simpledialog.askstring(
+        "Create Request",
+        "Enter Item ID:"
+    )
+
+    if not item_id:
+        return
+
+    requester_name = simpledialog.askstring(
+        "Create Request",
+        "Enter your name:"
+    )
+
+    if not requester_name:
+        return
+
+    requester_contact = simpledialog.askstring(
+        "Create Request",
+        "Enter your contact details:"
+    )
+
+    if not requester_contact:
+        return
+
+    message = simpledialog.askstring(
+        "Create Request",
+        "Enter your message:"
+    )
+
+    if not message:
+        return
+
+    new_request = createreq(
+        loadReq(),
+        loadItems(),
+        item_id.strip().upper(),
+        requester_name.strip(),
+        requester_contact.strip(),
+        message.strip()
+    )
+
+    if new_request:
+        refresh_contact_requests()
+
+        messagebox.showinfo(
+            "Success",
+            f"Request created successfully!\n"
+            f"Request ID: {new_request['req_id']}"
+        )
+    else:
+        messagebox.showerror(
+            "Error",
+            "Invalid item ID or missing required information."
+        )
+
+# contact request action buttons
+contact_actions_frame = tk.Frame(
+    contact_requests_frame,
+    bg="#F8F3F8"
+)
+contact_actions_frame.pack(fill="x", padx=25, pady=(0, 20))
+
+for button_text in [
+    "Create Request",
+    "View Details",
+    "Accept",
+    "Reject",
+    "Reply"
+]:
+    tk.Button(
+        contact_actions_frame,
+        text=button_text,
+        font=("Segoe UI", 10, "bold"),
+        bg="#76558A",
+        fg="white",
+        activebackground="#30213F",
+        activeforeground="white",
+        relief="flat",
+        cursor="hand2",
+        padx=12,
+        pady=8,
+        command={
+            "Create Request": create_contact_request,
+            "View Details": view_contact_request_details,
+            "Accept": lambda: change_request_status("Accepted"),
+            "Reject": lambda: change_request_status("Rejected"),
+            "Reply": reply_to_contact_request
+        }.get(button_text)
+    ).pack(side="left", expand=True, padx=4)
+
 # ----------------------------------------------------
 # SIDEBAR NAVIGATION
 # --------------------------------------------------
-
 # keeping track of all sidebar buttons
 # this helps highlight page user is currently viewing
 nav_buttons = []
 slctd_nav_button = None
-
-
 # fnction to switch between pages sidebar button is clicked
 def show_page(page, slctd_button):
     global slctd_nav_button
@@ -884,6 +1183,7 @@ def show_page(page, slctd_button):
     dashboard_frame.pack_forget()
     lost_items_frame.pack_forget()
     found_items_frame.pack_forget()
+    contact_requests_frame.pack_forget()
 
     # displaying page selected
     page.pack(fill="both", expand=True)
@@ -894,10 +1194,8 @@ def show_page(page, slctd_button):
     # resetting all sidebar buttons to their normal clr
     for button in nav_buttons:
         button.config(bg="#30213F")
-
     # highlighting button for currently being viewed
     slctd_button.config(bg="#76558A")
-
 
 # adding applcation logo and name to sidebar
 logo_img = tk.PhotoImage(file="assets/ReFind Logo.png")
@@ -906,7 +1204,6 @@ logo_img = logo_img.subsample(4, 4)
 brand_box = tk.Frame(side_bar, bg="#30213F")
 brand_box.pack(anchor="w", padx=15, pady=(30, 35))
 
-
 # displaying logo on left side 
 logo_label = tk.Label(
     brand_box,
@@ -914,8 +1211,6 @@ logo_label = tk.Label(
     bg="#30213F"
 )
 logo_label.pack(side="left", padx=(0, 8))
-
-
 
 # creating navigation buttons for different sections
 for name in ["Dashboard","Register Lost or Found Item","Lost Items","Found Items","Contact Request"]:
@@ -928,6 +1223,9 @@ for name in ["Dashboard","Register Lost or Found Item","Lost Items","Found Items
 
     elif name == "Found Items":
         page = found_items_frame
+
+    elif name == "Contact Request":
+        page = contact_requests_frame
 
     else:
         page = None
@@ -996,22 +1294,15 @@ for name in ["Dashboard","Register Lost or Found Item","Lost Items","Found Items
             )
     )
 
-
-
 # --------------------------------------------------
 # DASHBOARD PAGE
 # --------------------------------------------------
-
 # crting the dashboard banner area
 banner_frame = tk.Frame(dashboard_frame, height=250)
 banner_frame.pack(fill="x")
 banner_frame.pack_propagate(False)
-
-
 # loading background img for dashboard
 banner_img = Image.open("assets/dashboard_banner.jpg")
-
-
 # resizing banner image to fit available window width
 def resize_banner(event):
     global banner_photo
@@ -1025,7 +1316,6 @@ def resize_banner(event):
         image=banner_photo
     )
 
-
 # using Canvas to place text over Dashboard banner
 banner_canvas = tk.Canvas(
     banner_frame,
@@ -1034,7 +1324,6 @@ banner_canvas = tk.Canvas(
     bd=0
 )
 banner_canvas.pack(fill="both", expand=True)
-
 
 # displaying Dashboard banner img
 banner_photo = ImageTk.PhotoImage(banner_img.resize((820, 250)))
@@ -1047,7 +1336,6 @@ banner_img_id = banner_canvas.create_image(
 
 # resizing the banner whenever the canvas size changes
 banner_canvas.bind("<Configure>", resize_banner)
-
 
 # adding a shadow behind Dashboard heading
 banner_canvas.create_text(
@@ -1067,7 +1355,6 @@ banner_canvas.create_text(
     anchor="w"
 )
 
-
 # adding shadow behind wlcme msg
 banner_canvas.create_text(
     37, 105,
@@ -1086,15 +1373,12 @@ banner_canvas.create_text(
     anchor="w"
 )
 
-
 # --------------------------------------------------
 # DASHBOARD SUMMARY CARDS
 # --------------------------------------------------
-
 # crting area for three summary cards
 cards_frame = tk.Frame(dashboard_frame, bg="#F8F3F8")
 cards_frame.pack(fill="x", padx=25, pady=20)
-
 
 # loading saved item records from JSON storage
 items = loadItems()
@@ -1102,7 +1386,6 @@ items = loadItems()
 # counting lost and found items separately
 lost_count = sum(1 for item in items if item["item_type"] == "lost")
 found_count = sum(1 for item in items if item["item_type"] == "found")
-
 
 # crting summary cards to show current item counts
 summary_count_labels = {}
@@ -1144,21 +1427,16 @@ for title, number in [
 
     # keeping a reference so the number can be updated later
     summary_count_labels[title] = number_label
-
-
 # --------------------------------------------------
 # RECENT ITEMS SECTION
 # --------------------------------------------------
-
 # crting Rcnt items sction on the dashboard
 recent_frame = tk.Frame(dashboard_frame, bg="#F8F3F8")
 recent_frame.pack(fill="both", expand=True, padx=33, pady=(5, 25))
 
-
 # adding sction heading
 heading_frame = tk.Frame(recent_frame, bg="#F8F3F8")
 heading_frame.pack(fill="x", pady=(0, 0))
-
 tk.Label(
     heading_frame,
     text="Recent Items",
@@ -1167,11 +1445,9 @@ tk.Label(
     fg="#30213F"
 ).pack(anchor="w")
 
-
 # crting row for heading and view all label
 title_row = tk.Frame(heading_frame, bg="#F8F3F8")
 title_row.pack(fill="x")
-
 
 # adding view all label beside sction heading
 view_all = tk.Label(
@@ -1183,8 +1459,6 @@ view_all = tk.Label(
     cursor="hand2"
 )
 view_all.pack(side="right", padx=10)
-
-
 # crting white container for rcnt items table
 table_shell = tk.Frame(
     recent_frame,
@@ -1193,8 +1467,6 @@ table_shell = tk.Frame(
     highlightthickness=1
 )
 table_shell.pack(fill="both", expand=True)
-
-
 # Setting the appearance of the table
 style = ttk.Style()
 style.theme_use("clam")
@@ -1208,7 +1480,6 @@ style.configure(
     rowheight=38,
     borderwidth=0
 )
-
 # Styling table headings
 style.configure(
     "Treeview.Heading",
@@ -1238,8 +1509,6 @@ style.map(
     background=[("selected", "#E8DDF0")],
     foreground=[("selected", "#30213F")]
 )
-
-
 # dfining columns that will appear rcnt items table
 columns = ("name", "type", "category", "location", "date", "status")
 
@@ -1250,7 +1519,6 @@ recent_table = ttk.Treeview(
     height=6
 )
 
-
 # adding headings for each clmn
 recent_table.heading("name", text="ITEM NAME", anchor="w")
 recent_table.heading("type", text="TYPE", anchor="center")
@@ -1259,7 +1527,6 @@ recent_table.heading("location", text="LOCATION", anchor="w")
 recent_table.heading("date", text="DATE", anchor="center")
 recent_table.heading("status", text="STATUS", anchor="center")
 
-
 # setting width and alignment of each clmn
 recent_table.column("name", width=150, minwidth=110, anchor="w")
 recent_table.column("type", width=90, minwidth=75, anchor="center")
@@ -1267,7 +1534,6 @@ recent_table.column("category", width=120, minwidth=100, anchor="w")
 recent_table.column("location", width=190, minwidth=130, anchor="w")
 recent_table.column("date", width=115, minwidth=100, anchor="center")
 recent_table.column("status", width=90, minwidth=75, anchor="center")
-
 
 # giving lost and found records different row colours
 # This makes it easier to tell two types apart
@@ -1282,28 +1548,22 @@ recent_table.tag_configure(
     background="#EAF7F0",
     foreground="#26734D"
 )
-
-
 # adding scrollbar so users can view more records
 scrollbar = ttk.Scrollbar(
     table_shell,
     orient="vertical",
     command=recent_table.yview
 )
-
 recent_table.configure(yscrollcommand=scrollbar.set)
 
 recent_table.pack(side="left", fill="both", expand=True, padx=(8, 0), pady=8)
 scrollbar.pack(side="right", fill="y", padx=(0, 8), pady=8)
-
-
 # sorting records by date so newest reports appear first
 recent_items = sorted(
     items,
     key=lambda item: item.get("date", ""),
     reverse=True
 )
-
 
 # displaying latest 10 reports in table
 for item in recent_items[:10]:
@@ -1334,7 +1594,6 @@ for item in recent_items[:10]:
         ),
         tags=(item_type,)
     )
-
 
 # showing msg when there are no item records available
 if not recent_items:
@@ -1439,7 +1698,6 @@ def refresh_item_records():
 # --------------------------------------------------
 # LOST & FOUND ITEMS CARDS AND PAGINATION
 # --------------------------------------------------
-
 # getting only lost item records from saved data
 lost_records = [
     item for item in items
@@ -1450,14 +1708,12 @@ lost_records = [
 cards_per_page = 3
 current_page = 0
 
-
 # setting clrs used throughout item cards
 card_bg = "#FFFFFF"
 card_border = "#E8E0EA"
 purple = "#30213F"
 lavender = "#F0EAF4"
 muted_text = "#95869F"
-
 
 # creating frame that will hold lost item cards
 lost_cards_frame = tk.Frame(
@@ -1471,7 +1727,6 @@ lost_cards_frame.pack(
     pady=(15, 5)
 )
 
-
 # dividing available space into three equal clmns
 for column in range(cards_per_page):
     lost_cards_frame.grid_columnconfigure(
@@ -1479,7 +1734,6 @@ for column in range(cards_per_page):
         weight=1,
         uniform="lost_card"
     )
-
 
 # crting page navigation controls below cards
 lost_page_controls = tk.Frame(
@@ -1547,8 +1801,6 @@ found_page_label = tk.Label(
     fg=purple
 )
 found_page_label.pack(side="left", padx=12)
-
-
 #crting nxt button to move following page
 found_next_button = tk.Button(
     found_page_controls,
@@ -1563,7 +1815,6 @@ found_next_button = tk.Button(
     command=lambda: show_found_page(current_found_page + 1)
 )
 found_next_button.pack(side="left", padx=5)
-
 # --------------------------------------------------
 # SEARCH LOST & found ITEMS
 # --------------------------------------------------
@@ -1836,7 +2087,6 @@ def show_lost_page(page):
                 pady=7
             )
             
-            
     # updating page number and arrow buttons
     #arrows are disabled when there are no more pages to visit
     page_label.config(text=f"{current_page + 1} / {total_pages}")
@@ -1848,7 +2098,6 @@ def show_lost_page(page):
     next_button.config(
         state="normal" if current_page < total_pages - 1 else "disabled"
     )
-
 
 # displaying found item cards for slcted page
 def show_found_page(page):
@@ -1887,7 +2136,6 @@ def show_found_page(page):
         # creating cards using the shared function
         for column, item in enumerate(page_items):
             card = create_item_card(found_cards_frame, item, "FOUND")
-
             card.grid(
                 row=0,
                 column=column,
@@ -1895,7 +2143,6 @@ def show_found_page(page):
                 padx=7,
                 pady=7
             )
-
 
     # updating page number and arrow buttons
     found_page_label.config(
@@ -1925,7 +2172,6 @@ previous_button = tk.Button(
 )
 previous_button.pack(side="left", padx=10)
 
-
 # Shwing crrnt page nmbr
 page_label = tk.Label(
     lost_page_controls,
@@ -1935,7 +2181,6 @@ page_label = tk.Label(
     fg=purple
 )
 page_label.pack(side="left", padx=10)
-
 
 #crting nxt button to move following page
 next_button = tk.Button(
@@ -1952,17 +2197,13 @@ next_button = tk.Button(
 )
 next_button.pack(side="left", padx=10)
 
-
 #displaying first page of lost items when application starts
 show_lost_page(0)
 
 # displaying first page of found items
 show_found_page(0)
 
-
 # opening dashboard as default page
 show_page(dashboard_frame, nav_buttons[0])
-
-
 # keeping application running and waiting for user actions
 window.mainloop()
