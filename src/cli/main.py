@@ -223,8 +223,7 @@ def mainMenu():
         print("4. Search for an item")
         print("5. Contact requests")
         print("6. Register a new item")
-        print("7. Update an item")
-        print("8. Exit")
+        print("7. Exit")
 
         choice = input("\nEnter your choice: ")
 
@@ -247,9 +246,6 @@ def mainMenu():
             registerNewItem()
 
         elif choice == "7":
-            updateItemMenu()
-
-        elif choice == "8":
             print("Thank you for using ReFind!")
             break
 
@@ -289,45 +285,6 @@ def registerNewItem():
         print("Your item ID is:", new_item["item_ID"])
     else:
         print("\n Could not register the item. please check the details.")
-
-
-
-#fnctn to update item details
-def updateItemMenu():
-    print("\n======= UPDATE ITEM =========")
-    #show all items first
-    viewAllItems(items)
-    if not items:
-        return
-    item_ID = input("\nEnter the item ID you want to update: ").strip()
-    print("\n Which detail do you want to update?")
-    print("1. Item name")
-    print("2. Category")
-    print("3. Color")
-    print("4.Brand")
-    print("5.Location")
-    print("6. Date")
-    print("7. Description")
-    choice = input("Choose a field: ")
-    #match choice with item dictionary key
-    fields = {
-        "1":"item_name",
-        "2":"category",
-        "3":"color",
-        "4":"brand",
-        "5":"location",
-        "6":"date",
-        "7":"description"
-    }
-    if choice not in fields:
-        print("Invalid choice.")
-        return
-    new_value = input("Enter the new value: ").strip()
-    #update the selected detail
-    updated_item = updateItem(items, item_ID, fields[choice], new_value)
-    if updated_item:
-        saveItems(items)
-        print("Changes saved successfully.")
 
 
 #fnction to srch items
