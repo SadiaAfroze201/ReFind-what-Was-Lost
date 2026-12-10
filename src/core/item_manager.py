@@ -12,7 +12,6 @@ worked on writing and implementing the functions according to my
 project requirements.
 
 Student Name: Sadia Afroze Zafrin
-Student ID: 26032504
 """
 from datetime import datetime
 

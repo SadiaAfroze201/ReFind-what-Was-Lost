@@ -15,7 +15,6 @@ I worked on writing and implementing the code myself
 with help from AI explanations and suggestions.
 
 Student Name: Sadia Afroze Zafrin
-Student ID: 26032504
 """
 
 #import functions of items

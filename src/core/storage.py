@@ -13,7 +13,6 @@ I also used ChatGPT to review my code, find spelling mistakes
 and correct errors during development.
 
 Student Name: Sadia Afroze Zafrin
-Student ID: 26032504
 """
 
 import json

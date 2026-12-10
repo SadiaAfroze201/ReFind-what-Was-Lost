@@ -14,7 +14,6 @@ search functions myself using what I learned and the suggestions
 I received from AI.
 
 Student Name: Sadia Afroze Zafrin
-Student ID: 26032504
 """
 
 #srching using id

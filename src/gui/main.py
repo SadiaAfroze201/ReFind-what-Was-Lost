@@ -19,7 +19,6 @@ and project requirements, with help from AI explanations,
 code examples and suggestions
 
 Student Name: Sadia Afroze Zafrin
-Student ID: 26032504
 """
 # importing libraries needed for GUi
 import tkinter as tk
